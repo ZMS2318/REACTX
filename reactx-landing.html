@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REACTX — The Safer Space for Your Instinctive Reactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#1a1a2e;
+  --card:rgba(255,255,255,.04);
+  --card-border:rgba(255,255,255,.08);
+  --text:#f0f0f5;
+  --text-dim:rgba(240,240,245,.5);
+  --accent-pink:#f43f5e;
+  --accent-purple:#a855f7;
+  --accent-violet:#7c3aed;
+  --accent-fuchsia:#d946ef;
+  --glow-pink:rgba(244,63,94,.25);
+  --glow-purple:rgba(168,85,247,.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── Animated background ── */
+.bg-grid{position:fixed;inset:0;z-index:0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%,rgba(168,85,247,.15),transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%,rgba(244,63,94,.08),transparent),
+    radial-gradient(ellipse 60% 40% at 20% 80%,rgba(124,58,237,.08),transparent);
+}
+.bg-grid::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* ── Floating orbs ── */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;pointer-events:none;z-index:0}
+.orb-1{width:400px;height:400px;background:rgba(168,85,247,.12);top:-100px;right:-100px;animation-delay:0s}
+.orb-2{width:300px;height:300px;background:rgba(244,63,94,.1);bottom:10%;left:-80px;animation-delay:3s}
+.orb-3{width:250px;height:250px;background:rgba(217,70,239,.08);top:40%;right:10%;animation-delay:5s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+/* ── Layout ── */
+.container{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 24px}
+section{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+
+/* ── Hero ── */
+.hero{padding:60px 0 20px;text-align:center}
+.logo-mark{margin-bottom:20px;position:relative;display:inline-block}
+.logo-text{font-family:'Space Grotesk','Inter',sans-serif;font-size:72px;font-weight:800;letter-spacing:-3px;line-height:1;
+  background:linear-gradient(135deg,#f43f5e 0%,#a855f7 40%,#7c3aed 70%,#d946ef 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  position:relative;
+}
+.logo-x{font-size:80px;font-weight:900;
+  background:linear-gradient(135deg,#d946ef,#f43f5e);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tm{font-size:28px;font-weight:700;vertical-align:super;-webkit-text-fill-color:#d946ef;margin-left:4px}
+
+/* ── Heartbeat ── */
+.heartbeat-wrap{margin:16px auto 24px;width:260px;height:50px;position:relative;overflow:hidden}
+.heartbeat-line{position:absolute;top:0;left:0}
+.heartbeat-glow{filter:blur(6px);opacity:.5}
+
+/* ── Tagline ── */
+.tagline{font-size:22px;font-weight:300;color:var(--text);letter-spacing:-.3px;margin-bottom:8px;line-height:1.3}
+.tagline strong{font-weight:600;background:linear-gradient(90deg,#f43f5e,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub-tagline{font-size:15px;color:var(--text-dim);margin-bottom:28px;letter-spacing:.2px}
+
+/* ── Reaction bubbles ── */
+.reactions{display:flex;justify-content:center;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.reaction{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:transform .2s}
+.reaction:hover{transform:scale(1.1)}
+.reaction-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:2px solid;position:relative;transition:all .3s;overflow:hidden}
+.reaction-circle::before{content:'';position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .3s}
+.reaction-circle:hover::before{opacity:1}
+
+.r-love .reaction-circle{border-color:#f43f5e;background:rgba(244,63,94,.06)}
+.r-love .reaction-circle::before{background:radial-gradient(circle,rgba(244,63,94,.15),transparent)}
+.r-love .reaction-circle:hover{box-shadow:0 0 24px rgba(244,63,94,.3)}
+.r-love .r-label{color:#f43f5e}
+
+.r-nope .reaction-circle{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.03)}
+.r-nope .reaction-circle::before{background:radial-gradient(circle,rgba(255,255,255,.08),transparent)}
+.r-nope .reaction-circle:hover{box-shadow:0 0 24px rgba(255,255,255,.15);border-color:rgba(255,255,255,.6)}
+.r-nope .r-label{color:rgba(255,255,255,.6)}
+
+.r-hmm .reaction-circle{border-color:#06b6d4;background:rgba(6,182,212,.06)}
+.r-hmm .reaction-circle::before{background:radial-gradient(circle,rgba(6,182,212,.15),transparent)}
+.r-hmm .reaction-circle:hover{box-shadow:0 0 24px rgba(6,182,212,.3)}
+.r-hmm .r-label{color:#06b6d4}
+
+.r-haha .reaction-circle{border-color:#facc15;background:rgba(250,204,21,.06)}
+.r-haha .reaction-circle::before{background:radial-gradient(circle,rgba(250,204,21,.15),transparent)}
+.r-haha .reaction-circle:hover{box-shadow:0 0 24px rgba(250,204,21,.3)}
+.r-haha .r-label{color:#facc15}
+
+.r-icon{font-size:28px;position:relative;z-index:1;display:inline-block}
+.r-label{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── Reaction animations ── */
+/* Animations only play on click (via .playing class) */
+.nope-x{font-size:36px;font-weight:900;color:rgba(255,255,255,.8);-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
+
+/* Love: pounding heart */
+.r-love.playing .r-icon{animation:pound 0.8s ease-in-out 3}
+@keyframes pound{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.3)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.2)}
+  60%{transform:scale(1)}
+}
+
+/* No way: pulsate */
+.r-nope.playing .r-icon{animation:nopepulse 0.6s ease-in-out 3}
+@keyframes nopepulse{
+  0%,100%{transform:scale(1);opacity:.8}
+  50%{transform:scale(1.25);opacity:1}
+}
+
+/* Hmm: shrug tilt */
+.r-hmm.playing .r-icon{animation:shrug 0.8s ease-in-out 3}
+@keyframes shrug{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-3px) rotate(-6deg)}
+  50%{transform:translateY(-5px) rotate(6deg)}
+  75%{transform:translateY(-3px) rotate(-3deg)}
+}
+
+/* Haha: shake with laughter */
+.r-haha.playing .r-icon{animation:laughshake 0.5s ease-in-out 4}
+@keyframes laughshake{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  10%{transform:translate(-2px,-1px) rotate(-3deg)}
+  20%{transform:translate(2px,-2px) rotate(2deg)}
+  30%{transform:translate(-1px,1px) rotate(-2deg)}
+  40%{transform:translate(2px,-1px) rotate(3deg)}
+  50%{transform:translate(-2px,0) rotate(-1deg)}
+  60%{transform:translate(1px,-2px) rotate(2deg)}
+  70%{transform:translate(-1px,1px) rotate(-3deg)}
+  80%{transform:translate(2px,-1px) rotate(1deg)}
+  90%{transform:translate(-1px,-1px) rotate(-2deg)}
+}
+
+/* ── Features ── */
+.features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;width:100%}
+.feature{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;
+  background:var(--card);border:1px solid var(--card-border);backdrop-filter:blur(12px);
+  transition:all .3s}
+.feature:hover{border-color:rgba(168,85,247,.2);background:rgba(255,255,255,.06)}
+.feature-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(244,63,94,.15))}
+.feature-text{flex:1}
+.feature-title{font-size:14px;font-weight:600;margin-bottom:2px}
+.feature-desc{font-size:13px;color:var(--text-dim);line-height:1.4}
+
+/* ── CTA ── */
+.cta-group{width:100%;display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.btn-primary{display:block;width:100%;padding:18px;border:none;border-radius:16px;font-size:17px;font-weight:700;
+  font-family:'Inter',sans-serif;letter-spacing:.3px;cursor:pointer;text-align:center;text-decoration:none;
+  background:linear-gradient(135deg,#f43f5e 0%,#a855f7 50%,#7c3aed 100%);
+  color:#fff;position:relative;overflow:hidden;transition:all .3s}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#d946ef,#f43f5e);opacity:0;transition:opacity .3s}
+.btn-primary:hover::before{opacity:1}
+.btn-primary span{position:relative;z-index:1}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(168,85,247,.35)}
+
+.divider{display:flex;align-items:center;gap:16px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--card-border)}
+.divider span{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+
+.social-row{display:flex;justify-content:center;gap:16px}
+.social-btn{width:60px;height:56px;border-radius:14px;border:1px solid var(--card-border);background:var(--card);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;backdrop-filter:blur(12px)}
+.social-btn:hover{border-color:rgba(168,85,247,.3);background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.social-btn svg{width:24px;height:24px}
+
+.login-link{text-align:center;font-size:14px;color:var(--text-dim)}
+.login-link a{color:#a855f7;font-weight:600;text-decoration:none;transition:color .2s}
+.login-link a:hover{color:#d946ef}
+
+/* ── Create Post ── */
+.create-section{padding:36px 0;text-align:center}
+.create-card{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:28px 22px;max-width:380px;margin:0 auto;backdrop-filter:blur(12px)}
+.create-card h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.create-card .create-sub{font-size:14px;color:var(--text-dim);margin-bottom:20px}
+.create-textarea{width:100%;min-height:70px;border-radius:14px;border:1px solid var(--card-border);background:rgba(255,255,255,.04);
+  color:var(--text);font-size:14px;padding:14px 16px;resize:none;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.create-textarea:focus{border-color:rgba(168,85,247,.4)}
+.create-textarea::placeholder{color:var(--text-dim)}
+.post-types{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;justify-content:center}
+.post-type-btn{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;border:1px solid var(--card-border);
+  background:rgba(255,255,255,.03);color:var(--text-dim);font-size:12px;font-weight:500;cursor:pointer;transition:all .25s;font-family:'Inter',sans-serif}
+.post-type-btn:hover,.post-type-btn.active{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.1);color:var(--text)}
+.post-type-btn .pt-icon{font-size:16px}
+.post-preview{margin:16px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.12);padding:16px;min-height:80px;display:none;text-align:center}
+.post-preview.visible{display:block}
+.post-preview-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:10px}
+.photo-grid{display:grid;gap:6px}
+.photo-grid.grid-2{grid-template-columns:1fr 1fr}
+.photo-grid.grid-3{grid-template-columns:1fr 1fr 1fr}
+.photo-grid.grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.photo-slot{aspect-ratio:1;border-radius:10px;background:rgba(168,85,247,.08);border:1px dashed rgba(168,85,247,.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-dim);flex-direction:column;gap:4px;cursor:pointer;transition:all .2s}
+.photo-slot:hover{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.4)}
+.photo-slot .slot-icon{font-size:20px;opacity:.5}
+.photo-slot .slot-label{font-size:10px;font-weight:600}
+.carousel-preview{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.carousel-preview::-webkit-scrollbar{display:none}
+.carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);flex-shrink:0}
+.carousel-dot.active{background:var(--purple)}
+.carousel-slides{display:flex;gap:8px;margin-bottom:8px}
+.carousel-slide{min-width:100px;height:80px;border-radius:10px;background:rgba(168,85,247,.08);border:1px dashed rgba(168,85,247,.25);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-dim);flex-direction:column;gap:2px;flex-shrink:0}
+.video-preview{border-radius:10px;background:rgba(168,85,247,.08);border:1px dashed rgba(168,85,247,.25);height:120px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--text-dim)}
+.video-preview .play-icon{width:40px;height:40px;border-radius:50%;background:rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.video-preview .vid-label{font-size:11px}
+.photo-count-row{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.photo-count-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--card-border);background:rgba(255,255,255,.03);
+  color:var(--text-dim);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.photo-count-btn:hover,.photo-count-btn.active{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.15);color:#fff}
+.create-post-btn{width:100%;padding:14px;border-radius:14px;border:none;font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;color:#fff;background:linear-gradient(135deg,#f43f5e 0%,#a855f7 50%,#7c3aed 100%);
+  margin-top:16px;transition:all .3s}
+.create-post-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(168,85,247,.35)}
+
+/* ── Live Feed ── */
+.feed-section{padding:36px 0;text-align:center}
+.feed-empty{font-size:14px;color:var(--text-dim);padding:40px 20px;border:1px dashed rgba(255,255,255,.1);border-radius:16px;margin-top:16px}
+.feed-posts{display:flex;flex-direction:column;gap:16px;margin-top:16px;max-width:380px;margin-left:auto;margin-right:auto}
+.feed-post{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:20px;text-align:left;
+  animation:fadeSlideIn .4s ease-out}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.feed-post-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.feed-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#f43f5e);flex-shrink:0}
+.feed-user{font-size:13px;font-weight:600}
+.feed-time{font-size:11px;color:var(--text-dim)}
+.feed-question{font-size:15px;line-height:1.5;margin-bottom:14px}
+.feed-images{margin-bottom:14px;border-radius:12px;overflow:hidden}
+.feed-images img{width:100%;display:block;border-radius:10px;max-height:300px;object-fit:cover}
+.feed-img-grid{display:grid;gap:4px}
+.feed-img-grid.g2{grid-template-columns:1fr 1fr}
+.feed-img-grid.g3{grid-template-columns:1fr 1fr 1fr}
+.feed-img-grid.g4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.feed-img-grid img{width:100%;height:100%;object-fit:cover;border-radius:8px;aspect-ratio:1}
+.feed-video{margin-bottom:14px;border-radius:12px;overflow:hidden}
+.feed-video video{width:100%;border-radius:12px;max-height:300px}
+.feed-carousel{margin-bottom:14px;overflow-x:auto;display:flex;gap:8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.feed-carousel::-webkit-scrollbar{display:none}
+.feed-carousel img{min-width:85%;border-radius:12px;max-height:260px;object-fit:cover;scroll-snap-align:start;flex-shrink:0}
+.feed-reactions{display:flex;gap:8px}
+.feed-react{display:flex;align-items:center;gap:5px;padding:8px 14px;border-radius:12px;border:1px solid var(--card-border);
+  background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s;font-size:14px;user-select:none}
+.feed-react:hover{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}
+.feed-react.reacted{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.4)}
+.feed-react-count{font-size:12px;font-weight:600;color:var(--text-dim)}
+.feed-react.reacted .feed-react-count{color:var(--text)}
+.feed-post-type-badge{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(168,85,247,.12);color:var(--purple);font-weight:600;margin-left:auto}
+input[type="file"].hidden-input{display:none}
+
+/* ── Phone mockup ── */
+.phone-section{padding:36px 0;text-align:center}
+.section-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(90deg,#f43f5e,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px}
+.section-title{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:4px}
+.section-desc{font-size:15px;color:var(--text-dim);margin-bottom:18px;line-height:1.5}
+
+.phone-mockup{width:260px;height:680px;margin:0 auto;border-radius:36px;border:2px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.phone-notch{width:120px;height:28px;background:#1a1a2e;border-radius:0 0 16px 16px;margin:0 auto;position:relative;z-index:2}
+.phone-screen{padding:16px;height:100%;overflow-y:auto}
+
+.mock-post{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-bottom:12px;text-align:left}
+.mock-user{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mock-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#f43f5e)}
+.mock-name{font-size:13px;font-weight:600}
+.mock-anon{font-size:11px;color:var(--text-dim)}
+.mock-question{font-size:14px;line-height:1.5;margin-bottom:14px;color:rgba(255,255,255,.85)}
+.mock-reactions{display:flex;gap:12px}
+.mock-react{display:flex;align-items:center;gap:5px;font-size:13px;padding:6px 12px;border-radius:20px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.mock-react.active{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.12)}
+.mock-count{font-size:12px;color:var(--text-dim)}
+
+/* ── How it works ── */
+.how-section{padding:36px 0;text-align:center}
+.steps{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:16px}
+.step{display:flex;align-items:flex-start;gap:16px;text-align:left}
+.step-num{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(244,63,94,.15));
+  border:1px solid rgba(168,85,247,.2);color:#a855f7}
+.step-content{}
+.step-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--text-dim);line-height:1.5}
+
+/* ── Your Controls section ── */
+.controls-section{padding:36px 0;text-align:center}
+.control-cards{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:16px}
+.control-card{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:16px;
+  background:var(--card);border:1px solid var(--card-border);backdrop-filter:blur(12px);text-align:left}
+.control-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.control-text{flex:1}
+.control-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.control-desc{font-size:13px;color:var(--text-dim);line-height:1.4}
+.toggle-demo{flex-shrink:0;width:44px;height:26px;border-radius:13px;background:rgba(255,255,255,.2);
+  position:relative;cursor:pointer;transition:background .3s}
+.toggle-demo.on{background:#a855f7}
+.toggle-dot{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;
+  transition:transform .3s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.toggle-demo.on .toggle-dot{transform:translateX(18px)}
+
+/* ── Community Rules section ── */
+.rules-section{padding:36px 0;text-align:center}
+.rules-grid{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:16px}
+.rule{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-radius:16px;
+  background:var(--card);border:1px solid var(--card-border);text-align:left}
+.rule-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.rule-text{flex:1}
+.rule-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.rule-desc{font-size:13px;color:var(--text-dim);line-height:1.4}
+
+/* ── Business section ── */
+.biz-section{padding:36px 0;text-align:center}
+.biz-cards{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:16px}
+.biz-card{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--card-border);
+  backdrop-filter:blur(12px);text-align:left;transition:all .3s}
+.biz-card:hover{border-color:rgba(168,85,247,.2);background:rgba(255,255,255,.06)}
+.biz-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.biz-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.biz-title{font-size:14px;font-weight:700}
+.biz-desc{font-size:13px;color:var(--text-dim);line-height:1.5}
+.biz-example{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(168,85,247,.06);
+  border:1px solid rgba(168,85,247,.12);font-size:13px;line-height:1.5}
+.biz-example .biz-q{color:var(--text);font-weight:500;margin-bottom:6px}
+.biz-example .biz-result{color:var(--text-dim);font-size:12px}
+.biz-example .biz-result span{color:#f43f5e;font-weight:600}
+
+/* ── Disclaimer ── */
+.disclaimer{max-width:420px;margin:0 auto;padding:24px 20px;text-align:center}
+.disclaimer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
+.disclaimer a{color:rgba(168,85,247,.5);text-decoration:none}
+
+/* ── Sign Up Form ── */
+.signup-section{padding:36px 0;text-align:center}
+.signup-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px;
+  padding:36px 28px;backdrop-filter:blur(16px);width:100%;max-width:420px;margin:0 auto}
+.signup-card h2{font-size:26px;font-weight:700;margin-bottom:4px}
+.signup-card .signup-sub{font-size:14px;color:var(--text-dim);margin-bottom:28px}
+.form-group{margin-bottom:16px;text-align:left}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-dim);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.form-group input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:var(--text);font-size:15px;font-family:'Inter',sans-serif;
+  outline:none;transition:all .3s}
+.form-group input::placeholder{color:rgba(255,255,255,.25)}
+.form-group input:focus{border-color:rgba(168,85,247,.5);background:rgba(255,255,255,.07);box-shadow:0 0 20px rgba(168,85,247,.1)}
+.form-row{display:flex;gap:12px}
+.form-row .form-group{flex:1}
+.form-terms{font-size:12px;color:var(--text-dim);margin:20px 0 4px;line-height:1.5}
+.form-terms a{color:#a855f7;text-decoration:none}
+.signup-divider{display:flex;align-items:center;gap:14px;margin:20px 0}
+.signup-divider::before,.signup-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.signup-divider span{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
+.signup-social{display:flex;justify-content:center;gap:14px;margin-bottom:16px}
+.signup-social .social-btn{width:100%;height:48px;border-radius:12px;font-size:14px;font-weight:500;gap:10px;color:var(--text)}
+.signup-social .social-btn span{font-size:13px}
+.signup-login{font-size:13px;color:var(--text-dim);margin-top:4px}
+.signup-login a{color:#a855f7;font-weight:600;text-decoration:none}
+
+/* ── Bottom CTA ── */
+.bottom-cta{padding:48px 0;text-align:center}
+.bottom-cta .tagline{margin-bottom:24px}
+
+/* ── Footer ── */
+footer{padding:28px 24px;text-align:center;border-top:1px solid var(--card-border)}
+.footer-brand{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;
+  background:linear-gradient(135deg,#f43f5e,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:8px}
+.footer-tagline{font-size:13px;color:var(--text-dim);margin-bottom:20px}
+.footer-links{display:flex;justify-content:center;gap:24px;font-size:12px;margin-bottom:16px}
+.footer-links a{color:var(--text-dim);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#a855f7}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25)}
+
+/* ── Animations ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+.delay-6{transition-delay:.6s}
+
+/* ── Pulse on reactions ── */
+@keyframes pulse-ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.reaction-circle::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid;opacity:0;animation:none}
+.reaction:hover .reaction-circle::after{animation:pulse-ring 1s ease-out infinite}
+.r-love .reaction-circle::after{border-color:#f43f5e}
+.r-nope .reaction-circle::after{border-color:rgba(255,255,255,.3)}
+.r-hmm .reaction-circle::after{border-color:#06b6d4}
+.r-haha .reaction-circle::after{border-color:#facc15}
+
+/* ── Responsive ── */
+@media(max-width:380px){
+  .logo-text{font-size:56px}
+  .logo-x{font-size:64px}
+  .reactions{gap:14px}
+  .reaction-circle{width:56px;height:56px}
+  .r-icon{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="container">
+    <div class="logo-mark fade-up">
+      <span class="logo-text">REACT</span><span class="logo-text logo-x">X</span><span class="tm">™</span>
+    </div>
+
+    <!-- Heartbeat SVG -->
+    <div class="heartbeat-wrap fade-up delay-1">
+      <svg class="heartbeat-line heartbeat-glow" width="260" height="50" viewBox="0 0 260 50">
+        <path d="M0,25 L40,25 L55,25 L65,5 L75,45 L85,10 L95,35 L105,25 L155,25 L165,5 L175,45 L185,10 L195,35 L205,25 L260,25"
+          fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="400" stroke-dashoffset="400">
+          <animate attributeName="stroke-dashoffset" from="400" to="-400" dur="2.5s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+      <svg class="heartbeat-line" width="260" height="50" viewBox="0 0 260 50" style="position:absolute;top:0;left:0">
+        <path d="M0,25 L40,25 L55,25 L65,5 L75,45 L85,10 L95,35 L105,25 L155,25 L165,5 L175,45 L185,10 L195,35 L205,25 L260,25"
+          fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="400" stroke-dashoffset="400">
+          <animate attributeName="stroke-dashoffset" from="400" to="-400" dur="2.5s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+
+    <p class="tagline fade-up delay-2">The safer space for your<br>instinctive reactions</p>
+
+    <!-- Reaction Bubbles -->
+    <div class="reactions fade-up delay-3">
+      <div class="reaction r-love">
+        <div class="reaction-circle">
+          <span class="r-icon">❤️</span>
+        </div>
+        <span class="r-label">Love it</span>
+      </div>
+      <div class="reaction r-nope">
+        <div class="reaction-circle">
+          <span class="r-icon nope-x">✕</span>
+        </div>
+        <span class="r-label">No way</span>
+      </div>
+      <div class="reaction r-hmm">
+        <div class="reaction-circle">
+          <span class="r-icon">🤔</span>
+        </div>
+        <span class="r-label">Hmm</span>
+      </div>
+      <div class="reaction r-haha">
+        <div class="reaction-circle">
+          <span class="r-icon">😂</span>
+        </div>
+        <span class="r-label">Haha!</span>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features fade-up delay-4">
+      <div class="feature">
+        <div class="feature-icon">❓</div>
+        <div class="feature-text">
+          <div class="feature-title">Ask anything</div>
+          <div class="feature-desc">Get honest, instinctive reactions to your questions and content</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👻</div>
+        <div class="feature-text">
+          <div class="feature-title">Stay anonymous if you choose</div>
+          <div class="feature-desc">Your identity is revealed only when you want it to be</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-text">
+          <div class="feature-title">No public comments, just reactions</div>
+          <div class="feature-desc">Four reactions. No toxic threads. No drama.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <div class="feature-text">
+          <div class="feature-title">Want comments?</div>
+          <div class="feature-desc">They're private and one-on-one only. Never public. Block anyone at anytime.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-group fade-up delay-5">
+      <a href="#signup" class="btn-primary"><span>Get Started — It's Free</span></a>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <div class="social-row">
+        <button class="social-btn" title="Continue with Google" onclick="alert('Google sign-in coming soon! Use the sign-up form below for now.')">
+          <svg viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+        </button>
+        <button class="social-btn" title="Continue with Apple" onclick="alert('Apple sign-in coming soon! Use the sign-up form below for now.')">
+          <svg viewBox="0 0 24 24" fill="#fff">
+            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="login-link">Already have an account? <a href="#signup" onclick="alert('Login coming soon! Sign up below to be first in line.')">Log in</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PHONE MOCKUP ═══════ -->
+<section class="phone-section">
+  <div class="container">
+    <p class="section-label fade-up">See it in action</p>
+    <h2 class="section-title fade-up delay-1">Your feed, simplified</h2>
+    <p class="section-desc fade-up delay-2">No public comments, just reactions. Four reactions. No toxic threads. No drama.</p>
+
+    <div class="phone-mockup fade-up delay-3">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="mock-post">
+          <div class="mock-user">
+            <div class="mock-avatar"></div>
+            <div>
+              <div class="mock-name">Pete Simpson</div>
+              <div class="mock-anon">Posted 2m ago</div>
+            </div>
+          </div>
+          <div class="mock-question">Should I quit my job in real estate (no sales for 4 months) and start a business? I have 6 months of savings. I think I will be replaced by AI anyway. 😢</div>
+          <div class="mock-reactions">
+            <div class="mock-react active">❤️ <span class="mock-count">47</span></div>
+            <div class="mock-react">✕ <span class="mock-count">12</span></div>
+            <div class="mock-react">🤔 <span class="mock-count">31</span></div>
+            <div class="mock-react">😂 <span class="mock-count">3</span></div>
+          </div>
+        </div>
+        <div class="mock-post">
+          <div class="mock-user">
+            <div class="mock-avatar" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)"></div>
+            <div>
+              <div class="mock-name">Silverlake Coffee</div>
+              <div class="mock-anon">Posted 8m ago</div>
+            </div>
+          </div>
+          <div class="mock-question">Rate my new logo design for my coffee shop. I want to change it, should I? 🎨☕</div>
+          <div class="mock-reactions">
+            <div class="mock-react active">❤️ <span class="mock-count">89</span></div>
+            <div class="mock-react">✕ <span class="mock-count">5</span></div>
+            <div class="mock-react">🤔 <span class="mock-count">14</span></div>
+            <div class="mock-react">😂 <span class="mock-count">2</span></div>
+          </div>
+        </div>
+        <div class="mock-post">
+          <div class="mock-user">
+            <div class="mock-avatar" style="background:linear-gradient(135deg,#06b6d4,#a855f7)"></div>
+            <div>
+              <div class="mock-name">Anonymous</div>
+              <div class="mock-anon">Posted 15m ago</div>
+            </div>
+          </div>
+          <div class="mock-question">I cannot keep a girlfriend. Is it because I have 4 cats? Do they think I'm weird to like cats so much? Am I right? Is it the cats? 🐱🐱🐱🐱</div>
+          <div class="mock-reactions">
+            <div class="mock-react">❤️ <span class="mock-count">156</span></div>
+            <div class="mock-react active">✕ <span class="mock-count">203</span></div>
+            <div class="mock-react">🤔 <span class="mock-count">42</span></div>
+            <div class="mock-react">😂 <span class="mock-count">87</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BUT FIRST — POLICIES ═══════ -->
+<section class="create-section" id="policies-gate">
+  <div class="container">
+    <p class="section-label fade-up">But first...</p>
+    <h2 class="section-title fade-up delay-1">Policies &amp; Procedures</h2>
+    <p class="section-desc fade-up delay-2">Before you post, you need to agree to the rules that keep REACTX safe for everyone.</p>
+
+    <div class="create-card fade-up delay-3" style="text-align:left;max-width:400px;margin:0 auto">
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">🔞</span>
+          <div><strong style="font-size:13px">18+ Only</strong><br><span style="font-size:12px;color:var(--text-dim)">You must be 18 years or older to use REACTX. Underage users will be removed immediately.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">🚫</span>
+          <div><strong style="font-size:13px">No Hate Speech</strong><br><span style="font-size:12px;color:var(--text-dim)">Zero tolerance for racist, sexist, homophobic, or otherwise hateful content. Violators are permanently banned — no warnings, no appeals.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">⛔</span>
+          <div><strong style="font-size:13px">No Harassment or Threats</strong><br><span style="font-size:12px;color:var(--text-dim)">Bullying, stalking, threats, explicit material, or any content that targets or harms another person results in immediate removal.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">🚷</span>
+          <div><strong style="font-size:13px">Block Anyone, Anytime</strong><br><span style="font-size:12px;color:var(--text-dim)">You have the right to block any user at any time for any reason. Blocked users cannot see your posts or send you feedback.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">📢</span>
+          <div><strong style="font-size:13px">Report &amp; We Act</strong><br><span style="font-size:12px;color:var(--text-dim)">Report inappropriate content and our team will review it within 24 hours. Confirmed violations = permanent ban.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">💬</span>
+          <div><strong style="font-size:13px">Want Comments?</strong><br><span style="font-size:12px;color:var(--text-dim)">Comments are private and one-on-one only — never public. You choose whether to allow them, and you can block anyone at anytime.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">🎭</span>
+          <div><strong style="font-size:13px">Be You — Don't Impersonate</strong><br><span style="font-size:12px;color:var(--text-dim)">Do not pretend to be a company, brand, or public figure you are not. No fake celebrity accounts, no pretending to be Tom Cruise. Be authentically you.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="font-size:18px;flex-shrink:0">🤝</span>
+          <div><strong style="font-size:13px">Respect Is Required</strong><br><span style="font-size:12px;color:var(--text-dim)">REACTX is a safe space for honest reactions. Keep it clean, keep it kind, and treat every user the way you'd want to be treated.</span></div>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;margin-bottom:16px">
+        <input type="checkbox" id="agree-policies" style="width:20px;height:20px;accent-color:#a855f7;cursor:pointer;flex-shrink:0" onchange="checkPoliciesAgreed()">
+        <span style="font-size:13px;color:var(--text);line-height:1.4">I am 18 years or older and I agree to the REACTX Policies &amp; Procedures, Terms of Service, and Community Guidelines.</span>
+      </label>
+
+      <button id="agree-btn" class="create-post-btn" onclick="acceptPolicies()" disabled style="opacity:.4;cursor:not-allowed">
+        I Agree — Let Me Post
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ START POSTING ═══════ -->
+<section class="create-section" id="create-section" style="display:none">
+  <div class="container">
+    <p class="section-label fade-up">Start posting</p>
+    <h2 class="section-title fade-up delay-1">Create your post</h2>
+    <p class="section-desc fade-up delay-2">Add a question, a photo, a video, or a carousel — get instant reactions.</p>
+
+    <div class="create-card fade-up delay-3">
+      <textarea class="create-textarea" placeholder="What do you want to ask? (e.g. &quot;Which logo do you like better?&quot;)"></textarea>
+
+      <!-- Post type selector -->
+      <div class="post-types">
+        <button class="post-type-btn" onclick="selectPostType('text')" id="pt-text">
+          <span class="pt-icon">✍️</span> Text Only
+        </button>
+        <button class="post-type-btn" onclick="selectPostType('photo')" id="pt-photo">
+          <span class="pt-icon">📷</span> Photo
+        </button>
+        <button class="post-type-btn" onclick="selectPostType('video')" id="pt-video">
+          <span class="pt-icon">🎬</span> Video
+        </button>
+        <button class="post-type-btn" onclick="selectPostType('carousel')" id="pt-carousel">
+          <span class="pt-icon">🎠</span> Carousel
+        </button>
+      </div>
+
+      <!-- Photo preview (with 1-4 photo grid) -->
+      <div class="post-preview" id="preview-photo">
+        <div class="post-preview-title">How many photos?</div>
+        <div class="photo-count-row">
+          <button class="photo-count-btn active" onclick="setPhotoCount(1)">1</button>
+          <button class="photo-count-btn" onclick="setPhotoCount(2)">2</button>
+          <button class="photo-count-btn" onclick="setPhotoCount(3)">3</button>
+          <button class="photo-count-btn" onclick="setPhotoCount(4)">4</button>
+        </div>
+        <div class="photo-grid" id="photo-grid">
+          <div class="photo-slot" onclick="document.getElementById('photo-input-0').click()"><span class="slot-icon">📷</span><span class="slot-label">Tap to add</span></div>
+        </div>
+        <input type="file" accept="image/*" multiple class="hidden-input" id="photo-input-0" onchange="handlePhotoSelect(this)">
+        <p style="font-size:11px;color:var(--text-dim);margin-top:10px">Side-by-side photos — perfect for "Which do you prefer?" posts</p>
+      </div>
+
+      <!-- Video preview -->
+      <div class="post-preview" id="preview-video">
+        <div class="post-preview-title">Upload a video (up to 60 seconds)</div>
+        <div class="video-preview" onclick="document.getElementById('video-input').click()" style="cursor:pointer">
+          <div class="play-icon">▶</div>
+          <div class="vid-label" id="vid-label">Tap to upload video · 60s max</div>
+        </div>
+        <input type="file" accept="video/*" class="hidden-input" id="video-input" onchange="handleVideoSelect(this)">
+      </div>
+
+      <!-- Carousel preview -->
+      <div class="post-preview" id="preview-carousel">
+        <div class="post-preview-title">Carousel — up to 5 images (swipe to browse)</div>
+        <div class="carousel-slides" id="carousel-slides">
+          <div class="carousel-slide" onclick="document.getElementById('carousel-input').click()" style="cursor:pointer"><span style="font-size:16px">📷</span><span>Tap to add up to 5</span></div>
+        </div>
+        <input type="file" accept="image/*" multiple class="hidden-input" id="carousel-input" onchange="handleCarouselSelect(this)">
+        <div class="carousel-preview" style="justify-content:center" id="carousel-dots"></div>
+        <p style="font-size:11px;color:var(--text-dim);margin-top:8px">Each slide gets its own reactions — compare side by side</p>
+      </div>
+
+      <button class="create-post-btn" onclick="submitPost()">Post &amp; Collect Reactions</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LIVE FEED ═══════ -->
+<section class="feed-section" id="live-feed">
+  <div class="container">
+    <p class="section-label">Live feed</p>
+    <h2 class="section-title">Recent Posts</h2>
+    <p class="section-desc">React to posts below — click any emoji to vote!</p>
+    <div class="feed-posts" id="feed-posts">
+      <div class="feed-empty" id="feed-empty">No posts yet — be the first to post something above!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HOW IT WORKS ═══════ -->
+<section class="how-section">
+  <div class="container">
+    <p class="section-label fade-up">How it works</p>
+    <h2 class="section-title fade-up delay-1">Three steps. Zero friction.</h2>
+
+    <div class="steps">
+      <div class="step fade-up delay-2">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Post your question</div>
+          <div class="step-desc">Ask anything — personal, business, creative. Stay anonymous if you choose.</div>
+        </div>
+      </div>
+      <div class="step fade-up delay-3">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Collect reactions</div>
+          <div class="step-desc">People react with ❤️ ✕ 🤔 or 😂 — no public comments, just reactions. No toxic threads. No drama.</div>
+        </div>
+      </div>
+      <div class="step fade-up delay-4">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Get your answer</div>
+          <div class="step-desc">See the crowd's honest, instinctive take. AI insights help you understand the pulse.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BUILT FOR BUSINESS ═══════ -->
+<section class="biz-section">
+  <div class="container">
+    <p class="section-label fade-up">Built for business</p>
+    <h2 class="section-title fade-up delay-1" style="text-align:center;margin-left:auto;margin-right:auto">Test ideas. Get answers. Skip the noise.</h2>
+    <p class="section-desc fade-up delay-2">Whether you're a Fortune 500 CEO, a Grammy-winning artist, a startup founder, or a filmmaker — test your biggest ideas on real people before you invest a dollar. No surveys. No focus groups. No trolls. Just honest reactions from the crowd.</p>
+
+    <div class="biz-cards">
+      <div class="biz-card fade-up delay-2">
+        <div class="biz-top">
+          <div class="biz-icon" style="background:rgba(244,63,94,.12)">🎬</div>
+          <div class="biz-title">Producers & Studios</div>
+        </div>
+        <div class="biz-desc">Test concepts before committing budgets. Gauge audience appetite for reboots, spin-offs, or original ideas with instant crowd sentiment.</div>
+        <div class="biz-example">
+          <div class="biz-q">"Who wants to see a Big Bang Theory reunion show?"</div>
+          <div class="biz-result"><span>❤️ 94%</span> — No comment section needed. Just hearts.</div>
+        </div>
+      </div>
+
+      <div class="biz-card fade-up delay-3">
+        <div class="biz-top">
+          <div class="biz-icon" style="background:rgba(168,85,247,.12)">🎨</div>
+          <div class="biz-title">Creators & Designers</div>
+        </div>
+        <div class="biz-desc">Preview logos, packaging, album art, thumbnails, or any creative work. Get unfiltered gut reactions before you go to market.</div>
+        <div class="biz-example">
+          <div class="biz-q">"Which logo works better — A or B?"</div>
+          <div class="biz-result"><span>❤️ 73% on A</span> vs <span>🤔 51% on B</span> — Decision made.</div>
+        </div>
+      </div>
+
+      <div class="biz-card fade-up delay-4">
+        <div class="biz-top">
+          <div class="biz-icon" style="background:rgba(250,204,21,.12)">💡</div>
+          <div class="biz-title">Innovators & Entrepreneurs</div>
+        </div>
+        <div class="biz-desc">Validate product ideas, test pricing, and measure demand before writing a single line of code or spending a dollar on inventory.</div>
+        <div class="biz-example">
+          <div class="biz-q">"Would you pay $12/month for an app that organizes your receipts?"</div>
+          <div class="biz-result"><span>❤️ 61%</span> Love it — <span>✕ 22%</span> No way — You've got signal.</div>
+        </div>
+      </div>
+
+      <div class="biz-card fade-up delay-5">
+        <div class="biz-top">
+          <div class="biz-icon" style="background:rgba(6,182,212,.12)">📊</div>
+          <div class="biz-title">Market Research — Free</div>
+        </div>
+        <div class="biz-desc">Traditional focus groups cost thousands. Survey platforms charge per response. REACTX gives you instant, anonymous crowd sentiment for free. From "Do you like this dress?" to "What do you think about the price of eggs?" — real reactions from real people.</div>
+      </div>
+
+      <div class="biz-card fade-up delay-5" style="border-color:rgba(250,204,21,.3);background:rgba(250,204,21,.04)">
+        <div class="biz-top">
+          <div class="biz-icon" style="background:rgba(250,204,21,.12)">⭐</div>
+          <div class="biz-title">High-Profile & Verified Accounts</div>
+        </div>
+        <div class="biz-desc">Celebrities, executives, athletes, and public figures — use REACTX to test ideas, preview creative projects, float concepts, and gauge public appetite before going public. Your identity stays private until you choose otherwise. The crowd gives you real signal, not noise.</div>
+        <div class="biz-example">
+          <div class="biz-q">"I'm thinking about launching a sneaker line. Would you buy celebrity-designed sneakers under $150?"</div>
+          <div class="biz-result"><span>❤️ 87%</span> — The crowd has spoken. No press leaks. No focus groups. Just real reactions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ YOUR CONTROLS ═══════ -->
+<section class="controls-section">
+  <div class="container">
+    <p class="section-label fade-up">You're in control</p>
+    <h2 class="section-title fade-up delay-1">Your space. Your rules.</h2>
+    <p class="section-desc fade-up delay-2">REACTX is reactions-first, but you decide how much feedback you want.</p>
+
+    <div class="control-cards">
+      <div class="control-card fade-up delay-2">
+        <div class="control-icon" style="background:rgba(168,85,247,.12)">💬</div>
+        <div class="control-text">
+          <div class="control-title">Private comments — your choice</div>
+          <div class="control-desc">Turn on "Allow Comments" and people can send you private feedback. Only you see it — comments are never shown publicly.</div>
+        </div>
+        <div class="toggle-demo on" onclick="this.classList.toggle('on')"><div class="toggle-dot"></div></div>
+      </div>
+
+      <div class="control-card fade-up delay-3">
+        <div class="control-icon" style="background:rgba(244,63,94,.12)">🔒</div>
+        <div class="control-text">
+          <div class="control-title">Comments off by default</div>
+          <div class="control-desc">Don't want written feedback? Leave it off. You'll only receive reactions — no words, no messages, no noise.</div>
+        </div>
+        <div class="toggle-demo" onclick="this.classList.toggle('on')"><div class="toggle-dot"></div></div>
+      </div>
+
+      <div class="control-card fade-up delay-4">
+        <div class="control-icon" style="background:rgba(6,182,212,.12)">👻</div>
+        <div class="control-text">
+          <div class="control-title">Stay anonymous if you choose</div>
+          <div class="control-desc">Every post and every reaction is anonymous by default. Your identity is revealed only when you want it to be.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMMUNITY RULES ═══════ -->
+<section class="rules-section">
+  <div class="container">
+    <p class="section-label fade-up">Community standards</p>
+    <h2 class="section-title fade-up delay-1">Safe for everyone. No exceptions.</h2>
+
+    <div class="rules-grid">
+      <div class="rule fade-up delay-2">
+        <div class="rule-icon">🔞</div>
+        <div class="rule-text">
+          <div class="rule-title">18+ only</div>
+          <div class="rule-desc">REACTX is for adults. You must be 18 years or older to create an account.</div>
+        </div>
+      </div>
+
+      <div class="rule fade-up delay-3">
+        <div class="rule-icon">🛡️</div>
+        <div class="rule-text">
+          <div class="rule-title">Zero tolerance for hate</div>
+          <div class="rule-desc">Racist, sexist, homophobic, or otherwise hateful content results in immediate and permanent removal. No warnings.</div>
+        </div>
+      </div>
+
+      <div class="rule fade-up delay-4">
+        <div class="rule-icon">⛔</div>
+        <div class="rule-text">
+          <div class="rule-title">Inappropriate content = banned</div>
+          <div class="rule-desc">Harassment, threats, explicit material, or any content that harms others will result in loss of membership. Permanently.</div>
+        </div>
+      </div>
+
+      <div class="rule fade-up delay-5">
+        <div class="rule-icon">🚷</div>
+        <div class="rule-text">
+          <div class="rule-title">Block anyone, anytime</div>
+          <div class="rule-desc">You can block any user at any time. Blocked users can't see your posts or contact you. Your space, your rules.</div>
+        </div>
+      </div>
+
+      <div class="rule fade-up delay-5">
+        <div class="rule-icon">🎭</div>
+        <div class="rule-text">
+          <div class="rule-title">Be you — don't impersonate</div>
+          <div class="rule-desc">Don't pretend to be a company, brand, or public figure you're not. Be authentically you.</div>
+        </div>
+      </div>
+
+      <div class="rule fade-up delay-5">
+        <div class="rule-icon">🤝</div>
+        <div class="rule-text">
+          <div class="rule-title">Respect is the only rule</div>
+          <div class="rule-desc">This is a safe space for honest reactions. Keep it clean. Keep it human. Keep it kind.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SIGN UP FORM ═══════ -->
+<section class="signup-section" id="signup">
+  <div class="container">
+    <div class="signup-card fade-up">
+      <h2>Join REACTX</h2>
+      <p class="signup-sub">It's free. It's anonymous. It's time.</p>
+
+      <form id="signup-form" onsubmit="handleSignup(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="Judy" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="C." required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Choose a username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="At least 8 characters" required minlength="8">
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" required minlength="8">
+        </div>
+
+        <div class="form-group">
+          <label for="birthdate">Date of Birth</label>
+          <input type="date" id="birthdate" required style="color-scheme:dark">
+        </div>
+
+        <div class="form-group" style="margin-top:20px;margin-bottom:8px">
+          <label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;cursor:pointer;color:var(--text)">
+            <input type="checkbox" id="ageConfirm" required style="width:18px;height:18px;accent-color:#a855f7;cursor:pointer">
+            I confirm I am 18 years of age or older
+          </label>
+        </div>
+
+        <p class="form-terms">By signing up you agree to our <a href="#">Terms of Service</a>, <a href="#">Privacy Policy</a>, and <a href="#">Community Guidelines</a></p>
+
+        <button type="submit" class="btn-primary" style="margin-top:12px;border:none;cursor:pointer"><span>Create My Account</span></button>
+      </form>
+
+      <div class="signup-divider"><span>or sign up with</span></div>
+
+      <div class="signup-social">
+        <button class="social-btn" title="Sign up with Google" onclick="alert('Google sign-in coming soon!')" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Google</span>
+        </button>
+        <button class="social-btn" title="Sign up with Apple" onclick="alert('Apple sign-in coming soon!')" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+          </svg>
+          <span>Apple</span>
+        </button>
+      </div>
+
+      <p class="signup-login">Already have an account? <a href="#signup" onclick="alert('Login coming soon! Sign up below to be first in line.')">Log in</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DISCLAIMER ═══════ -->
+<div class="disclaimer">
+  <p>REACTX is a social platform for adults 18 and older. All reactions are anonymous. Private comments, when enabled, are visible only to the post creator and are never displayed publicly. REACTX reserves the right to suspend or permanently remove any account that posts content deemed hateful, threatening, sexually explicit, or otherwise inappropriate, without prior notice. By using REACTX, you agree to our <a href="#">Terms of Service</a>, <a href="#">Privacy Policy</a>, and <a href="#">Community Guidelines</a>. REACTX is not responsible for user-generated content. Use at your own discretion.</p>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-brand">REACTX</div>
+  <p class="footer-tagline">The safer space for your instinctive reactions</p>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 REACTX. All rights reserved.</p>
+</footer>
+
+<!-- ═══════ REPORT MODAL ═══════ -->
+<div id="report-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px">
+  <div style="background:#1a1a2e;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:32px 24px;max-width:380px;width:100%;text-align:left">
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:4px;color:#f0f0f5;text-align:center">🚩 Report This Post</h2>
+    <p style="font-size:12px;color:rgba(240,240,245,.4);text-align:center;margin-bottom:20px">Our team reviews all reports within 24 hours</p>
+    <p id="report-post-text" style="font-size:13px;color:var(--text-dim);padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:16px;font-style:italic"></p>
+    <input type="hidden" id="report-post-id">
+
+    <label style="display:block;font-size:11px;font-weight:600;color:rgba(240,240,245,.5);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Reason for report</label>
+    <select id="report-reason" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f0f0f5;font-size:14px;font-family:'Inter',sans-serif;margin-bottom:14px;appearance:none;-webkit-appearance:none;outline:none">
+      <option value="">Select a reason...</option>
+      <option value="Hate Speech">Hate Speech / Discrimination</option>
+      <option value="Harassment / Threats">Harassment / Threats</option>
+      <option value="Explicit Content">Explicit / Inappropriate Content</option>
+      <option value="Spam / Scam">Spam / Scam</option>
+      <option value="Underage User">Underage User (under 18)</option>
+      <option value="Impersonation">Impersonation</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label style="display:block;font-size:11px;font-weight:600;color:rgba(240,240,245,.5);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Additional details (optional)</label>
+    <textarea id="report-details" placeholder="Tell us more about why this post should be reviewed..." style="width:100%;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f0f0f5;font-size:13px;padding:12px 14px;resize:none;font-family:'Inter',sans-serif;outline:none;margin-bottom:16px"></textarea>
+
+    <div style="display:flex;gap:10px">
+      <button onclick="submitReport()" style="flex:1;padding:14px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#f43f5e,#a855f7);font-family:'Inter',sans-serif">Submit Report</button>
+      <button onclick="document.getElementById('report-modal').style.display='none'" style="flex:1;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(240,240,245,.6);font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ADMIN PANEL ═══════ -->
+<div id="admin-panel" style="display:none;position:fixed;inset:0;z-index:10000;background:#0f0a1a;overflow-y:auto">
+  <div style="max-width:500px;margin:0 auto;padding:24px">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;color:#f0f0f5">REACTX Admin</h1>
+        <p style="font-size:13px;color:rgba(240,240,245,.5)">Dashboard &amp; Reports</p>
+      </div>
+      <button onclick="document.getElementById('admin-panel').style.display='none'" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0f0f5;padding:8px 16px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif">✕ Close</button>
+    </div>
+
+    <!-- Date range filter -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-bottom:16px">
+      <label style="font-size:11px;font-weight:600;color:rgba(240,240,245,.5);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px">Date Range</label>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="date" id="admin-date-from" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f0f0f5;font-size:13px;font-family:'Inter',sans-serif;color-scheme:dark">
+        <span style="color:rgba(240,240,245,.4);font-size:12px">to</span>
+        <input type="date" id="admin-date-to" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f0f0f5;font-size:13px;font-family:'Inter',sans-serif;color-scheme:dark">
+        <button onclick="filterAdmin()" style="padding:10px 16px;border-radius:10px;border:none;background:#a855f7;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">Filter</button>
+      </div>
+    </div>
+
+    <!-- Stats cards -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:16px;padding:18px;text-align:center">
+        <div id="stat-total-users" style="font-size:32px;font-weight:700;color:#a855f7">0</div>
+        <div style="font-size:12px;color:rgba(240,240,245,.5)">Total Users</div>
+      </div>
+      <div style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);border-radius:16px;padding:18px;text-align:center">
+        <div id="stat-total-reports" style="font-size:32px;font-weight:700;color:#f43f5e">0</div>
+        <div style="font-size:12px;color:rgba(240,240,245,.5)">Reports Filed</div>
+      </div>
+      <div style="background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);border-radius:16px;padding:18px;text-align:center">
+        <div id="stat-today-signups" style="font-size:32px;font-weight:700;color:#06b6d4">0</div>
+        <div style="font-size:12px;color:rgba(240,240,245,.5)">Signups Today</div>
+      </div>
+      <div style="background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.2);border-radius:16px;padding:18px;text-align:center">
+        <div id="stat-avg-age" style="font-size:32px;font-weight:700;color:#facc15">0</div>
+        <div style="font-size:12px;color:rgba(240,240,245,.5)">Avg Age</div>
+      </div>
+    </div>
+
+    <!-- Signups per day chart (simple bar chart) -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;margin-bottom:16px">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:#f0f0f5">Daily Signups (Last 7 Days)</h3>
+      <div id="chart-daily" style="display:flex;align-items:flex-end;gap:6px;height:120px"></div>
+    </div>
+
+    <!-- Age breakdown -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;margin-bottom:16px">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:#f0f0f5">Age Breakdown</h3>
+      <div id="chart-ages"></div>
+    </div>
+
+    <!-- User list -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;margin-bottom:16px">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:#f0f0f5">All Users</h3>
+      <div id="admin-user-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <!-- Reports -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;margin-bottom:24px">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:#f43f5e">Reported Posts</h3>
+      <div id="admin-reports-list" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REACTX Profile Setup Modal -->
+<div id="rx-profile-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px">
+  <div style="background:#1a1a2e;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:32px 24px;max-width:360px;width:100%;text-align:center">
+    <h2 style="font-size:22px;font-weight:700;margin-bottom:4px;color:#f0f0f5">Set Up Your Profile</h2>
+    <p style="font-size:13px;color:rgba(240,240,245,.5);margin-bottom:24px">Optional — you can always stay anonymous</p>
+
+    <div id="rx-avatar-circle" onclick="document.getElementById('rx-avatar-input').click()"
+      style="width:100px;height:100px;border-radius:50%;border:3px dashed rgba(168,85,247,.4);margin:0 auto 8px;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(168,85,247,.08);overflow:hidden;transition:all .3s">
+      <div style="text-align:center;color:rgba(240,240,245,.5)">
+        <div style="font-size:28px">📷</div>
+        <div style="font-size:11px;font-weight:600">Add Photo</div>
+      </div>
+    </div>
+    <input type="file" accept="image/*" id="rx-avatar-input" onchange="handleRxAvatar(this)" style="display:none">
+    <p style="font-size:11px;color:rgba(240,240,245,.4);margin-bottom:20px;font-style:italic">Profile photo is optional</p>
+
+    <p style="font-size:13px;color:rgba(240,240,245,.6);margin-bottom:10px;font-weight:600">How do you want to post?</p>
+    <div style="display:flex;gap:10px;margin-bottom:8px">
+      <button id="rx-btn-anon" onclick="setAnonMode(true)" style="flex:1;padding:14px 12px;border-radius:12px;border:2px solid #a855f7;background:rgba(168,85,247,.15);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s">
+        🕶️ Anonymous
+      </button>
+      <button id="rx-btn-public" onclick="setAnonMode(false)" style="flex:1;padding:14px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(240,240,245,.5);font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s">
+        👤 Show My Name
+      </button>
+    </div>
+    <input type="hidden" id="rx-anon-toggle-val" value="true">
+    <p id="rx-anon-status" style="font-size:12px;color:#a855f7;margin-bottom:20px;font-weight:500">You're posting as <strong>Anonymous</strong> — no one will see your name</p>
+
+    <button onclick="finishRxProfile()" style="width:100%;padding:16px;border-radius:14px;border:none;font-size:16px;font-weight:700;
+      cursor:pointer;color:#fff;background:linear-gradient(135deg,#f43f5e 0%,#a855f7 50%,#7c3aed 100%);font-family:'Inter',sans-serif">
+      Let's Go!
+    </button>
+  </div>
+</div>
+
+<script>
+// Anonymous mode switcher
+function setAnonMode(isAnon) {
+  document.getElementById('rx-anon-toggle-val').value = isAnon ? 'true' : 'false';
+  const btnAnon = document.getElementById('rx-btn-anon');
+  const btnPublic = document.getElementById('rx-btn-public');
+  const status = document.getElementById('rx-anon-status');
+  if (isAnon) {
+    btnAnon.style.border = '2px solid #a855f7';
+    btnAnon.style.background = 'rgba(168,85,247,.15)';
+    btnAnon.style.color = '#fff';
+    btnPublic.style.border = '2px solid rgba(255,255,255,.12)';
+    btnPublic.style.background = 'rgba(255,255,255,.04)';
+    btnPublic.style.color = 'rgba(240,240,245,.5)';
+    status.innerHTML = 'You\'re posting as <strong>Anonymous</strong> — no one will see your name';
+    status.style.color = '#a855f7';
+  } else {
+    btnPublic.style.border = '2px solid #a855f7';
+    btnPublic.style.background = 'rgba(168,85,247,.15)';
+    btnPublic.style.color = '#fff';
+    btnAnon.style.border = '2px solid rgba(255,255,255,.12)';
+    btnAnon.style.background = 'rgba(255,255,255,.04)';
+    btnAnon.style.color = 'rgba(240,240,245,.5)';
+    status.innerHTML = 'You\'re posting as <strong>' + (rxUser.name || 'yourself') + '</strong> — your name will be visible';
+    status.style.color = '#34d399';
+  }
+}
+
+// ── Secret admin access ──
+// Method 1: Type "rxadmin" anywhere on the page
+let adminKey = '';
+document.addEventListener('keydown', (e) => {
+  adminKey += e.key.toLowerCase();
+  if (adminKey.includes('rxadmin')) {
+    adminKey = '';
+    openAdmin();
+  }
+  if (adminKey.length > 20) adminKey = adminKey.slice(-10);
+});
+
+// Method 2: Add ?admin to the URL (e.g. yoursite.com/reactx-landing.html?admin)
+if (window.location.search.includes('admin')) {
+  setTimeout(openAdmin, 500);
+}
+
+// Scroll-triggered fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── Policies gate ──
+function checkPoliciesAgreed() {
+  const checked = document.getElementById('agree-policies').checked;
+  const btn = document.getElementById('agree-btn');
+  btn.disabled = !checked;
+  btn.style.opacity = checked ? '1' : '.4';
+  btn.style.cursor = checked ? 'pointer' : 'not-allowed';
+}
+
+function acceptPolicies() {
+  document.getElementById('policies-gate').style.display = 'none';
+  document.getElementById('create-section').style.display = 'block';
+  document.getElementById('create-section').scrollIntoView({behavior:'smooth'});
+}
+
+// ── Create Post state ──
+let currentPostType = 'text';
+let currentPhotoCount = 1;
+let selectedPhotos = [];
+let selectedVideo = null;
+let selectedCarousel = [];
+
+function selectPostType(type) {
+  currentPostType = type;
+  selectedPhotos = []; selectedVideo = null; selectedCarousel = [];
+  document.querySelectorAll('.post-type-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.post-preview').forEach(p => p.classList.remove('visible'));
+  document.getElementById('pt-' + type).classList.add('active');
+  const preview = document.getElementById('preview-' + type);
+  if (preview) preview.classList.add('visible');
+}
+
+function setPhotoCount(n) {
+  currentPhotoCount = n;
+  selectedPhotos = [];
+  document.querySelectorAll('.photo-count-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const grid = document.getElementById('photo-grid');
+  grid.className = 'photo-grid' + (n > 1 ? ' grid-' + n : '');
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    html += '<div class="photo-slot" onclick="document.getElementById(\'photo-input-0\').click()"><span class="slot-icon">📷</span><span class="slot-label">' + (n > 1 ? 'Photo ' + (i+1) : 'Tap to add') + '</span></div>';
+  }
+  grid.innerHTML = html;
+}
+
+function handlePhotoSelect(input) {
+  const files = Array.from(input.files).slice(0, currentPhotoCount);
+  selectedPhotos = [];
+  const grid = document.getElementById('photo-grid');
+  let loaded = 0;
+  files.forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      selectedPhotos[i] = e.target.result;
+      loaded++;
+      if (loaded === files.length) {
+        // Update grid with thumbnails
+        const slots = grid.querySelectorAll('.photo-slot');
+        selectedPhotos.forEach((src, idx) => {
+          if (slots[idx]) slots[idx].innerHTML = '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">';
+        });
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleVideoSelect(input) {
+  if (input.files[0]) {
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      selectedVideo = e.target.result;
+      document.getElementById('vid-label').textContent = file.name + ' ✓';
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function handleCarouselSelect(input) {
+  const files = Array.from(input.files).slice(0, 5);
+  selectedCarousel = [];
+  let loaded = 0;
+  const slides = document.getElementById('carousel-slides');
+  const dots = document.getElementById('carousel-dots');
+  files.forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      selectedCarousel[i] = e.target.result;
+      loaded++;
+      if (loaded === files.length) {
+        slides.innerHTML = selectedCarousel.map((src, idx) =>
+          '<div class="carousel-slide" style="background:url('+src+') center/cover;min-width:100px;height:80px;border-radius:10px"></div>'
+        ).join('');
+        dots.innerHTML = selectedCarousel.map((_, idx) =>
+          '<div class="carousel-dot'+(idx===0?' active':'')+'"></div>'
+        ).join('');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function timeAgo() { return 'Just now'; }
+
+function submitPost() {
+  const textarea = document.querySelector('.create-textarea');
+  const text = textarea.value.trim();
+  if (!text && currentPostType === 'text') { alert('Write something first!'); return; }
+  if (!text) { alert('Add a question or caption for your post!'); return; }
+
+  const feed = document.getElementById('feed-posts');
+  const empty = document.getElementById('feed-empty');
+  if (empty) empty.remove();
+
+  let mediaHTML = '';
+  const type = currentPostType;
+
+  if (type === 'photo' && selectedPhotos.length > 0) {
+    const gc = selectedPhotos.length > 1 ? ' g' + selectedPhotos.length : '';
+    mediaHTML = '<div class="feed-images"><div class="feed-img-grid' + gc + '">' +
+      selectedPhotos.map(src => '<img src="'+src+'">').join('') +
+      '</div></div>';
+  } else if (type === 'video' && selectedVideo) {
+    mediaHTML = '<div class="feed-video"><video controls src="'+selectedVideo+'"></video></div>';
+  } else if (type === 'carousel' && selectedCarousel.length > 0) {
+    mediaHTML = '<div class="feed-carousel">' +
+      selectedCarousel.map(src => '<img src="'+src+'">').join('') +
+      '</div>';
+  }
+
+  const postId = 'post-' + Date.now();
+  const badgeLabel = {text:'Text',photo:'Photo',video:'Video',carousel:'Carousel'}[type];
+
+  const displayName = rxUser.anonymous ? 'Anonymous' : (rxUser.name || 'Anonymous');
+  const avatarHTML = rxUser.avatar && !rxUser.anonymous
+    ? '<img src="'+rxUser.avatar+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'
+    : '';
+
+  const postHTML = `
+    <div class="feed-post" id="${postId}">
+      <div class="feed-post-header">
+        <div class="feed-avatar">${avatarHTML}</div>
+        <div>
+          <div class="feed-user">${displayName}${rxUser.username ? ' <span style="color:rgba(240,240,245,.4);font-weight:400;font-size:12px">@'+rxUser.username+'</span>' : ''}</div>
+          <div class="feed-time">${timeAgo()}</div>
+        </div>
+        <span class="feed-post-type-badge">${badgeLabel}</span>
+      </div>
+      <div class="feed-question">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+      ${mediaHTML}
+      <div class="feed-reactions">
+        <div class="feed-react" onclick="reactTo(this)">❤️ <span class="feed-react-count">0</span></div>
+        <div class="feed-react" onclick="reactTo(this)">✕ <span class="feed-react-count">0</span></div>
+        <div class="feed-react" onclick="reactTo(this)">🤔 <span class="feed-react-count">0</span></div>
+        <div class="feed-react" onclick="reactTo(this)">😂 <span class="feed-react-count">0</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button onclick="openReport('${postId}','${text.replace(/'/g,"\\'").replace(/"/g,'&quot;').substring(0,60)}')" style="background:none;border:none;color:var(--text-dim);font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;padding:4px 0;transition:color .2s" onmouseover="this.style.color='#f43f5e'" onmouseout="this.style.color='var(--text-dim)'">🚩 Report this post</button>
+        <button onclick="alert('User blocked. They can no longer see your posts.')" style="background:none;border:none;color:var(--text-dim);font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;padding:4px 0;transition:color .2s" onmouseover="this.style.color='#f43f5e'" onmouseout="this.style.color='var(--text-dim)'">🚷 Block user</button>
+      </div>
+    </div>`;
+
+  feed.insertAdjacentHTML('afterbegin', postHTML);
+
+  // Reset form
+  textarea.value = '';
+  selectedPhotos = []; selectedVideo = null; selectedCarousel = [];
+  selectPostType('text');
+
+  // Scroll to the new post
+  document.getElementById(postId).scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function reactTo(el) {
+  const countEl = el.querySelector('.feed-react-count');
+  const wasReacted = el.classList.contains('reacted');
+  if (wasReacted) {
+    el.classList.remove('reacted');
+    countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+  } else {
+    el.classList.add('reacted');
+    countEl.textContent = parseInt(countEl.textContent) + 1;
+  }
+}
+
+// ── Report functions ──
+function openReport(postId, postText) {
+  document.getElementById('report-post-id').value = postId;
+  document.getElementById('report-post-text').textContent = '"' + postText + '..."';
+  document.getElementById('report-reason').value = '';
+  document.getElementById('report-details').value = '';
+  document.getElementById('report-modal').style.display = 'flex';
+}
+
+function submitReport() {
+  const reason = document.getElementById('report-reason').value;
+  if (!reason) { alert('Please select a reason for your report.'); return; }
+  const details = document.getElementById('report-details').value;
+  const postId = document.getElementById('report-post-id').value;
+  const postText = document.getElementById('report-post-text').textContent;
+
+  rxReports.push({
+    postText: postText,
+    reporter: rxUser.username || 'anonymous',
+    reason: reason,
+    details: details,
+    date: new Date(),
+    status: 'Under Review'
+  });
+
+  document.getElementById('report-modal').style.display = 'none';
+  alert('Thank you. Your report has been submitted and will be reviewed within 24 hours.');
+}
+
+// ── Admin Panel ──
+function openAdmin() {
+  document.getElementById('admin-panel').style.display = 'block';
+  // Set default date range to last 7 days
+  const now = new Date();
+  const weekAgo = new Date(now - 86400000 * 7);
+  document.getElementById('admin-date-from').value = weekAgo.toISOString().split('T')[0];
+  document.getElementById('admin-date-to').value = now.toISOString().split('T')[0];
+  renderAdmin(rxAllUsers, rxReports);
+}
+
+function filterAdmin() {
+  const from = new Date(document.getElementById('admin-date-from').value);
+  const to = new Date(document.getElementById('admin-date-to').value + 'T23:59:59');
+  const filteredUsers = rxAllUsers.filter(u => u.signupDate >= from && u.signupDate <= to);
+  const filteredReports = rxReports.filter(r => r.date >= from && r.date <= to);
+  renderAdmin(filteredUsers, filteredReports);
+}
+
+function renderAdmin(users, reports) {
+  // Stats
+  document.getElementById('stat-total-users').textContent = users.length;
+  document.getElementById('stat-total-reports').textContent = reports.length;
+
+  const today = new Date().toDateString();
+  const todaySignups = users.filter(u => u.signupDate.toDateString() === today).length;
+  document.getElementById('stat-today-signups').textContent = todaySignups;
+
+  const avgAge = users.length ? Math.round(users.reduce((s,u) => s + u.age, 0) / users.length) : 0;
+  document.getElementById('stat-avg-age').textContent = avgAge;
+
+  // Daily signups chart (last 7 days)
+  const chartEl = document.getElementById('chart-daily');
+  chartEl.innerHTML = '';
+  const now = new Date();
+  let maxDay = 0;
+  const days = [];
+  for (let d = 6; d >= 0; d--) {
+    const day = new Date(now - 86400000 * d);
+    const dayStr = day.toDateString();
+    const count = users.filter(u => u.signupDate.toDateString() === dayStr).length;
+    if (count > maxDay) maxDay = count;
+    days.push({label: day.toLocaleDateString('en',{weekday:'short'}), count});
+  }
+  days.forEach(d => {
+    const h = maxDay > 0 ? Math.max(8, (d.count / maxDay) * 100) : 8;
+    chartEl.innerHTML += '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">'+
+      '<span style="font-size:11px;font-weight:700;color:#a855f7">'+d.count+'</span>'+
+      '<div style="width:100%;height:'+h+'px;background:linear-gradient(180deg,#a855f7,#7c3aed);border-radius:6px;transition:height .3s"></div>'+
+      '<span style="font-size:10px;color:rgba(240,240,245,.4)">'+d.label+'</span></div>';
+  });
+
+  // Age breakdown
+  const ageEl = document.getElementById('chart-ages');
+  ageEl.innerHTML = '';
+  const ageGroups = {'18-24':0,'25-34':0,'35-44':0,'45-54':0,'55+':0};
+  users.forEach(u => {
+    if (u.age <= 24) ageGroups['18-24']++;
+    else if (u.age <= 34) ageGroups['25-34']++;
+    else if (u.age <= 44) ageGroups['35-44']++;
+    else if (u.age <= 54) ageGroups['45-54']++;
+    else ageGroups['55+']++;
+  });
+  const colors = ['#a855f7','#c084fc','#f0abfc','#06b6d4','#facc15'];
+  let ci = 0;
+  for (const [range, count] of Object.entries(ageGroups)) {
+    const pct = users.length ? Math.round((count/users.length)*100) : 0;
+    ageEl.innerHTML += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
+      '<span style="font-size:12px;color:rgba(240,240,245,.6);width:42px">'+range+'</span>'+
+      '<div style="flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden">'+
+      '<div style="height:100%;width:'+pct+'%;background:'+colors[ci]+';border-radius:6px;transition:width .3s;min-width:'+(count>0?'8px':'0')+'"></div></div>'+
+      '<span style="font-size:12px;font-weight:600;color:rgba(240,240,245,.6);width:50px;text-align:right">'+count+' ('+pct+'%)</span></div>';
+    ci++;
+  }
+
+  // User list
+  const userListEl = document.getElementById('admin-user-list');
+  userListEl.innerHTML = '';
+  if (users.length === 0) {
+    userListEl.innerHTML = '<p style="font-size:13px;color:var(--text-dim);text-align:center;padding:12px">No users in this date range</p>';
+  } else {
+    users.forEach(u => {
+      userListEl.innerHTML += '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid rgba(255,255,255,.06)">'+
+        '<div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#f43f5e);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">👤</div>'+
+        '<div style="flex:1">'+
+        '<div style="font-size:13px;font-weight:600;color:#f0f0f5">'+u.name+' <span style="color:rgba(240,240,245,.4);font-weight:400">@'+u.username+'</span></div>'+
+        '<div style="font-size:11px;color:rgba(240,240,245,.4)">Age '+u.age+' · Joined '+u.signupDate.toLocaleDateString()+'</div>'+
+        '</div></div>';
+    });
+  }
+
+  // Reports list
+  const reportsEl = document.getElementById('admin-reports-list');
+  reportsEl.innerHTML = '';
+  if (reports.length === 0) {
+    reportsEl.innerHTML = '<p style="font-size:13px;color:var(--text-dim);text-align:center;padding:12px">No reports in this date range</p>';
+  } else {
+    reports.forEach(r => {
+      const statusColor = r.status.includes('Banned') ? '#f43f5e' : r.status.includes('Removed') ? '#facc15' : '#06b6d4';
+      reportsEl.innerHTML += '<div style="padding:12px;background:rgba(255,255,255,.03);border-radius:12px;border:1px solid rgba(255,255,255,.06)">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
+        '<span style="font-size:12px;font-weight:700;color:#f43f5e">'+r.reason+'</span>'+
+        '<span style="font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:'+statusColor+';font-weight:600">'+r.status+'</span></div>'+
+        '<p style="font-size:12px;color:rgba(240,240,245,.6);margin-bottom:4px;font-style:italic">'+r.postText+'</p>'+
+        '<div style="font-size:11px;color:rgba(240,240,245,.3)">Reported by @'+r.reporter+' · '+r.date.toLocaleDateString()+'</div>'+
+        (r.status === 'Under Review' ? '<div style="display:flex;gap:6px;margin-top:8px"><button onclick="resolveReport(this,\'Reviewed — Banned\')" style="padding:6px 12px;border-radius:8px;border:none;background:#f43f5e;color:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">Ban User</button><button onclick="resolveReport(this,\'Reviewed — Removed\')" style="padding:6px 12px;border-radius:8px;border:none;background:#facc15;color:#000;font-size:11px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">Remove Post</button><button onclick="resolveReport(this,\'Reviewed — Dismissed\')" style="padding:6px 12px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:rgba(240,240,245,.6);font-size:11px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">Dismiss</button></div>' : '') +
+        '</div>';
+    });
+  }
+}
+
+function resolveReport(btn, newStatus) {
+  const card = btn.closest('div[style*="padding:12px"]');
+  const statusEl = card.querySelector('span[style*="border-radius:6px"]');
+  const statusColor = newStatus.includes('Banned') ? '#f43f5e' : newStatus.includes('Removed') ? '#facc15' : '#06b6d4';
+  statusEl.textContent = newStatus;
+  statusEl.style.color = statusColor;
+  // Remove action buttons
+  const actionRow = btn.parentElement;
+  actionRow.remove();
+  // Update data
+  const postText = card.querySelector('p').textContent;
+  const report = rxReports.find(r => r.postText === postText || r.status === 'Under Review');
+  if (report) report.status = newStatus;
+}
+
+// ── REACTX Data Store ──
+let rxUser = {name:'', username:'', avatar:null, anonymous:true, birthdate:null, age:0};
+let rxAllUsers = []; // all signups
+let rxReports = []; // all reports
+let rxPosts = []; // all posts
+
+// Seed some demo data for the admin panel
+(function seedDemoData(){
+  const now = new Date();
+  const demoUsers = [
+    {name:'Alex M.',username:'alexm',age:24,birthdate:'2001-06-15',signupDate:new Date(now-86400000*6)},
+    {name:'Jordan K.',username:'jordank',age:31,birthdate:'1994-11-02',signupDate:new Date(now-86400000*5)},
+    {name:'Sam R.',username:'samr',age:19,birthdate:'2006-08-20',signupDate:new Date(now-86400000*5)},
+    {name:'Taylor B.',username:'taylorb',age:42,birthdate:'1983-03-10',signupDate:new Date(now-86400000*4)},
+    {name:'Casey W.',username:'caseyw',age:28,birthdate:'1997-12-01',signupDate:new Date(now-86400000*3)},
+    {name:'Morgan L.',username:'morganl',age:35,birthdate:'1990-07-22',signupDate:new Date(now-86400000*3)},
+    {name:'Riley P.',username:'rileyp',age:22,birthdate:'2003-09-14',signupDate:new Date(now-86400000*2)},
+    {name:'Avery D.',username:'averyd',age:55,birthdate:'1970-04-05',signupDate:new Date(now-86400000*2)},
+    {name:'Quinn F.',username:'quinnf',age:29,birthdate:'1996-01-18',signupDate:new Date(now-86400000*1)},
+    {name:'Drew H.',username:'drewh',age:38,birthdate:'1987-10-30',signupDate:new Date(now-86400000*1)},
+    {name:'Blake S.',username:'blakes',age:21,birthdate:'2004-05-25',signupDate:now},
+    {name:'Jamie T.',username:'jamiet',age:47,birthdate:'1978-02-14',signupDate:now},
+  ];
+  const demoReports = [
+    {postText:'Offensive political rant targeting minorities',reporter:'jordank',reason:'Hate Speech',date:new Date(now-86400000*4),status:'Reviewed — Banned'},
+    {postText:'Spam links to scam website',reporter:'caseyw',reason:'Spam / Scam',date:new Date(now-86400000*2),status:'Reviewed — Removed'},
+    {postText:'Threatening language toward another user',reporter:'rileyp',reason:'Harassment / Threats',date:new Date(now-86400000*1),status:'Under Review'},
+  ];
+  rxAllUsers = demoUsers;
+  rxReports = demoReports;
+})();
+
+// Sign-up form handler
+function handleSignup(e) {
+  e.preventDefault();
+  const pw = document.getElementById('password').value;
+  const cpw = document.getElementById('confirmPassword').value;
+  if (pw !== cpw) {
+    alert('Passwords do not match. Please try again.');
+    return;
+  }
+  const bdate = document.getElementById('birthdate').value;
+  if (!bdate) { alert('Please enter your date of birth.'); return; }
+  const age = Math.floor((new Date() - new Date(bdate)) / 31557600000);
+  if (age < 18) { alert('You must be 18 or older to join REACTX.'); return; }
+
+  rxUser.name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+  rxUser.username = document.getElementById('username').value;
+  rxUser.birthdate = bdate;
+  rxUser.age = age;
+
+  // Store in all users
+  rxAllUsers.push({
+    name: rxUser.name,
+    username: rxUser.username,
+    age: age,
+    birthdate: bdate,
+    signupDate: new Date()
+  });
+
+  // Show profile setup modal
+  document.getElementById('rx-profile-modal').style.display = 'flex';
+}
+
+function handleRxAvatar(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    rxUser.avatar = e.target.result;
+    document.getElementById('rx-avatar-circle').innerHTML = '<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function finishRxProfile() {
+  rxUser.anonymous = document.getElementById('rx-anon-toggle-val').value === 'true';
+  document.getElementById('rx-profile-modal').style.display = 'none';
+  alert('Welcome to REACTX, ' + rxUser.name + '! Your username is @' + rxUser.username + '. You\'re ' + (rxUser.anonymous ? 'posting anonymously.' : 'posting publicly.') + ' Start posting above!');
+  // Scroll to create section
+  document.querySelector('.create-section').scrollIntoView({behavior:'smooth'});
+}
+
+// Reaction click — trigger animation on click only
+document.querySelectorAll('.reaction').forEach(r => {
+  r.addEventListener('click', () => {
+    r.classList.remove('playing');
+    // Force reflow so re-adding the class restarts the animation
+    void r.offsetWidth;
+    r.classList.add('playing');
+    r.querySelector('.reaction-circle').style.transform = 'scale(1.15)';
+    setTimeout(() => r.querySelector('.reaction-circle').style.transform = '', 200);
+  });
+  // Remove playing class when animation ends so it can be re-triggered
+  r.addEventListener('animationend', () => r.classList.remove('playing'));
+});
+</script>
+</body>
+</html>
